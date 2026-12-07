@@ -21,13 +21,6 @@ app.use(helmet());
 app.use(cors({ origin: frontendOrigin }));
 app.use(express.json());
 
-// Prueba de recuperación con PM2 para la revisión. Eliminar después de aprobarse.
-app.get('/crash-test', () => {
-  setTimeout(() => {
-    throw new Error('El servidor va a caer');
-  }, 0);
-});
-
 app.post('/signup', validate.signup, createUser);
 app.post('/signin', validate.signin, login);
 app.use('/users', auth, users);
